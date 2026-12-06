@@ -53,7 +53,8 @@ jobs:
 
       - name: Verzija
         run: |
-          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="1.0.${GITHUB_RUN_NUMBER}"; fi
+          # oznaka v1.2.3 ili verzija iz package.json projekta (npr. 1.6.0); versionCode = broj pokretanja
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF#refs/tags/v}"; else V="$(node -p "require('$PROJECT_DIR/package.json').version" 2>/dev/null || echo 1.0.${GITHUB_RUN_NUMBER})"; fi
           echo "VERSION_NAME=$V" >> "$GITHUB_ENV"
           echo "Verzija: $V (code $VERSION_CODE)"
 
